@@ -26,6 +26,46 @@
   const REELS_DATA = [
     // ── LATEST REELS (Surfaced first) ─────────────────────────────────
     {
+      type: 'video',
+      id: 'client-testimonial-1',
+      src: 'assets/videos/testimonials/client-testimonial-1.mp4',
+      alt: 'Sandhya Arora Fitness client video testimonial 1',
+      categories: ['results'],
+      pills: ['Results', 'Testimonial']
+    },
+    {
+      type: 'video',
+      id: 'client-testimonial-2',
+      src: 'assets/videos/testimonials/client-testimonial-2.mp4',
+      alt: 'Sandhya Arora Fitness client video testimonial 2',
+      categories: ['results'],
+      pills: ['Results', 'Testimonial']
+    },
+    {
+      type: 'video',
+      id: 'client-testimonial-3',
+      src: 'assets/videos/testimonials/client-testimonial-3.mp4',
+      alt: 'Sandhya Arora Fitness client video testimonial 3',
+      categories: ['results'],
+      pills: ['Results', 'Testimonial']
+    },
+    {
+      type: 'video',
+      id: 'client-testimonial-4',
+      src: 'assets/videos/testimonials/client-testimonial-4.mp4',
+      alt: 'Sandhya Arora Fitness client video testimonial 4',
+      categories: ['results'],
+      pills: ['Results', 'Testimonial']
+    },
+    {
+      type: 'video',
+      id: 'client-testimonial-5',
+      src: 'assets/videos/testimonials/client-testimonial-5.mp4',
+      alt: 'Sandhya Arora Fitness client video testimonial 5',
+      categories: ['results'],
+      pills: ['Results', 'Testimonial']
+    },
+    {
       type: 'instagram',
       id: 'DgJ4awuNsuV',
       url: 'https://www.instagram.com/reel/DgJ4awuNsuV/?utm_source=ig_web_copy_link&bqrl=NTc4MTIwNjQ2YQ==',
@@ -551,7 +591,7 @@
     }
   ];
 
-  function resolveImagePath(path) {
+  function resolveAssetPath(path) {
     if (/^https?:\/\//i.test(path)) return path;
     if (window.location.protocol === 'file:') {
       const p = window.location.pathname.replace(/\\/g, '/');
@@ -566,8 +606,16 @@
     const cats = (item.categories || []).join(' ');
     const pillsHtml = (item.pills || []).map(p => `<span class="reel-pill">${p}</span>`).join('');
 
+    if (item.type === 'video') {
+      const videoSrc = resolveAssetPath(item.src);
+      return `<div class="ig-card reel-card reel-card--video" data-category="${cats}">` +
+        `<video src="${videoSrc}#t=0.1" controls playsinline preload="metadata" aria-label="${item.alt || 'Client transformation testimonial video'}"></video>` +
+        `<div class="reel-card-meta">${pillsHtml}</div>` +
+        `</div>`;
+    }
+
     if (item.type === 'preview') {
-      const imgSrc = resolveImagePath(item.image);
+      const imgSrc = resolveAssetPath(item.image);
       return `<div class="ig-card reel-card" data-category="${cats}">` +
         `<a class="reel-preview-link" href="${item.url}" target="_blank" rel="noopener">` +
         `<img class="reel-preview-image" src="${imgSrc}" alt="${item.alt || 'Watch Sandhya Arora on Instagram'}">` +
@@ -644,6 +692,11 @@
 
     const track = container.querySelector('.ig-grid');
     if (track) {
+      container.querySelectorAll('.reel-card.hidden video').forEach((video) => {
+        if (!video.paused) video.pause();
+      });
+      const anyPlaying = Array.from(container.querySelectorAll('video')).some((video) => !video.paused && !video.ended);
+      track.classList.toggle('is-video-playing', anyPlaying);
       updateMarqueeDuration(track);
       track.style.animation = 'none';
       track.offsetHeight;
@@ -709,7 +762,7 @@
         display: flex; flex-wrap: nowrap; width: max-content; gap: 0; margin: 0;
         padding: 8px 0 30px; animation: instagram-marquee var(--reel-duration, 120s) linear infinite;
       }
-      #instagram .ig-grid:hover, #instagram .ig-grid:focus-within, #instagram .ig-grid.is-paused {
+      #instagram .ig-grid:hover, #instagram .ig-grid:focus-within, #instagram .ig-grid.is-paused, #instagram .ig-grid.is-video-playing {
         animation-play-state: paused;
       }
       #instagram .ig-marquee-group {
@@ -726,9 +779,11 @@
         transform: translateY(-5px); border-color: rgba(233,69,96,0.55);
         box-shadow: 0 24px 52px rgba(0,0,0,0.48), 0 0 24px rgba(233,69,96,0.12);
       }
-      #instagram .ig-card iframe, #instagram .reel-preview-link { width: 100%; height: 100%; border: 0; }
+      #instagram .ig-card iframe, #instagram .reel-preview-link, #instagram .ig-card video { width: 100%; height: 100%; border: 0; }
+      #instagram .ig-card video { display: block; object-fit: cover; background: #000; }
       #instagram .reel-preview-link { display: block; background: #11111a; }
       #instagram .reel-card-meta { left: 10px; right: 10px; bottom: 10px; }
+      #instagram .reel-card--video .reel-card-meta { top: 10px; bottom: auto; }
       #instagram .reel-pill { background: rgba(14,14,26,0.82); border-color: rgba(255,255,255,0.14); }
       @keyframes instagram-marquee { to { transform: translateX(-50%); } }
       @media (max-width: 700px) {
@@ -765,6 +820,28 @@
     });
   }
 
+  function initVideoPlayback(root) {
+    const track = root.querySelector('.ig-grid');
+    const videos = Array.from(root.querySelectorAll('video'));
+    if (!track || !videos.length) return;
+
+    const syncPlayingState = () => {
+      const anyPlaying = videos.some((video) => !video.paused && !video.ended);
+      track.classList.toggle('is-video-playing', anyPlaying);
+    };
+
+    videos.forEach((video) => {
+      video.addEventListener('play', () => {
+        videos.forEach((other) => {
+          if (other !== video && !other.paused) other.pause();
+        });
+        syncPlayingState();
+      });
+      video.addEventListener('pause', syncPlayingState);
+      video.addEventListener('ended', syncPlayingState);
+    });
+  }
+
   function initInstagramReels() {
     // Mount point can be #instagram-reels-root or the section itself
     let root = document.getElementById('instagram-reels-root');
@@ -782,6 +859,7 @@
     ensureCarouselStyles();
     root.innerHTML = renderComponent();
     initMotionToggle(root);
+    initVideoPlayback(root);
 
     const buttons = root.querySelectorAll('.reel-category-btn');
     buttons.forEach((btn) => {
