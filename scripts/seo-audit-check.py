@@ -14,11 +14,18 @@ Checks for common issues in public pages:
 
 from __future__ import annotations
 from pathlib import Path
+import os
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC_FILES = sorted(ROOT.rglob('*.html'))
+PUBLIC_FILES = []
+for dirpath, dirnames, filenames in os.walk(ROOT):
+    dirnames[:] = [d for d in dirnames if d not in {'node_modules', '.git', '.ssr-dist'}]
+    for fname in filenames:
+        if fname.endswith('.html'):
+            PUBLIC_FILES.append(Path(dirpath) / fname)
+PUBLIC_FILES.sort()
 ISSUES = []
 
 TITLE_RE = re.compile(r'<title>(.*?)</title>', re.I | re.S)

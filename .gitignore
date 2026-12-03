@@ -1,0 +1,8 @@
+free-resources-app/node_modules/
+free-resources-app/.ssr-dist/
+free-resources-app/.env
+free-resources-app/.env.local
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

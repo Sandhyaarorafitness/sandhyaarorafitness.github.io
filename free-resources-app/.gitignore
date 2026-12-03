@@ -1,0 +1,6 @@
+node_modules/
+.ssr-dist/
+dist/
+.env
+.env.local
+*.local

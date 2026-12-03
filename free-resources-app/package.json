@@ -1,0 +1,29 @@
+{
+  "name": "sandhya-free-resources-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Production SEO landing page and MailerLite lead-generation resource funnel for Sandhya Arora Fitness",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr-dist && node scripts/prerender.mjs",
+    "build:client": "vite build",
+    "preview": "vite preview",
+    "verify:content": "node scripts/verify-content.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.12.7",
+    "lucide-react": "^0.475.0",
+    "motion": "^12.4.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}
