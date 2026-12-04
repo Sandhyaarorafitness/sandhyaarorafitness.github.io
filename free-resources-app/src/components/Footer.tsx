@@ -52,6 +52,7 @@ export function Footer() {
                 href="https://wa.me/918882629003?text=Hi%20Sandhya%2C%20I%20read%20your%207-Day%20Indian%20Diet%20Plan%20guide%20and%20want%20to%20book%20a%20consultation."
                 target="_blank"
                 rel="noopener noreferrer"
+                data-wa-placement="footer_whatsapp"
                 onClick={() => trackConsultationClick('footer_whatsapp')}
               >
                 WhatsApp: +91 88826 29003

@@ -81,6 +81,7 @@ export function HeroSection() {
                 className="btn-outline-light"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-wa-placement="hero_whatsapp"
                 onClick={() => trackConsultationClick('hero_whatsapp')}
               >
                 <MessageCircle size={17} aria-hidden="true" />

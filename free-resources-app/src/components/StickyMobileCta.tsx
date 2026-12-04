@@ -11,6 +11,7 @@ export function StickyMobileCta() {
         className="res-sticky-wa"
         target="_blank"
         rel="noopener noreferrer"
+        data-wa-placement="sticky_mobile_bar"
         onClick={() => trackConsultationClick('sticky_mobile_bar')}
       >
         Free Call (WhatsApp)

@@ -128,6 +128,7 @@ export function CoachFaqCtaSection() {
                     className="btn-primary"
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-wa-placement="coach_bio_whatsapp"
                     onClick={() => trackConsultationClick('coach_bio_whatsapp')}
                   >
                     <MessageCircle size={17} aria-hidden="true" />
@@ -300,6 +301,7 @@ export function CoachFaqCtaSection() {
                 className="btn-outline-light"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-wa-placement="final_banner_whatsapp"
                 onClick={() => trackConsultationClick('final_banner_whatsapp')}
               >
                 <MessageCircle size={17} aria-hidden="true" />

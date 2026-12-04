@@ -140,6 +140,7 @@ export function Navbar() {
               className="saf-nav-cta"
               target="_blank"
               rel="noopener noreferrer"
+              data-wa-placement="navbar"
               onClick={() => trackConsultationClick('navbar')}
             >
               Book Free Call

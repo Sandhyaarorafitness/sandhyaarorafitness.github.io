@@ -240,6 +240,7 @@ export function LeadGateSection() {
                     className="res-inline-link"
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-wa-placement="post_submit_whatsapp"
                     onClick={() => trackConsultationClick('post_submit_whatsapp')}
                   >
                     Book Free Discovery Call on WhatsApp (+91 88826 29003) &rarr;
