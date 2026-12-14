@@ -3,13 +3,35 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const APP_ROOT = path.resolve(import.meta.dirname, '..');
-const OUT_DIR = path.resolve(APP_ROOT, '../free-fitness-resources/indian-weight-loss-diet-plan');
 const SSR_DIR = path.resolve(APP_ROOT, '.ssr-dist');
-const INDEX_HTML_PATH = path.join(OUT_DIR, 'index.html');
+
+const TARGET_MAP = {
+  diet: {
+    outDir: path.resolve(APP_ROOT, '../free-fitness-resources/indian-weight-loss-diet-plan'),
+    builtHtmlName: 'index.html',
+  },
+  strength: {
+    outDir: path.resolve(APP_ROOT, '../resources/free-strength-training-plan-indian-women'),
+    builtHtmlName: 'strength.html',
+  },
+  hub: {
+    outDir: path.resolve(APP_ROOT, '../resources'),
+    builtHtmlName: 'resources.html',
+  },
+};
+
+const target = process.env.BUILD_TARGET || 'diet';
+const config = TARGET_MAP[target];
+if (!config) {
+  throw new Error(`Unknown BUILD_TARGET: ${target}`);
+}
 
 async function main() {
-  if (!fs.existsSync(INDEX_HTML_PATH)) {
-    throw new Error(`Expected Vite build output at ${INDEX_HTML_PATH}`);
+  const builtPath = path.join(config.outDir, config.builtHtmlName);
+  const finalIndexPath = path.join(config.outDir, 'index.html');
+
+  if (!fs.existsSync(builtPath)) {
+    throw new Error(`Expected Vite build output at ${builtPath}`);
   }
 
   const entryCandidates = fs
@@ -23,23 +45,23 @@ async function main() {
   const ssrModuleUrl = pathToFileURL(path.join(SSR_DIR, entryCandidates[0])).href;
   const { render } = await import(ssrModuleUrl);
 
-  const renderedHtml = render();
-  const templateHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+  const renderedHtml = render(target);
+  const templateHtml = fs.readFileSync(builtPath, 'utf8');
 
   const markerRegex = /<!--ssr-start-->[\s\S]*?<!--ssr-end-->/;
   if (!markerRegex.test(templateHtml)) {
-    throw new Error('Missing <!--ssr-start-->...<!--ssr-end--> markers in index.html');
+    throw new Error(`Missing <!--ssr-start-->...<!--ssr-end--> markers in ${builtPath}`);
   }
 
-  const finalHtml = templateHtml.replace(
-    markerRegex,
-    renderedHtml
-  );
+  const finalHtml = templateHtml.replace(markerRegex, renderedHtml);
 
-  fs.writeFileSync(INDEX_HTML_PATH, finalHtml, 'utf8');
+  fs.writeFileSync(finalIndexPath, finalHtml, 'utf8');
+  if (builtPath !== finalIndexPath && fs.existsSync(builtPath)) {
+    fs.unlinkSync(builtPath);
+  }
   fs.rmSync(SSR_DIR, { recursive: true, force: true });
 
-  console.log(`Pre-rendered SSR HTML cleanly into ${INDEX_HTML_PATH} (${finalHtml.length} bytes)`);
+  console.log(`[${target}] Pre-rendered SSR HTML -> ${finalIndexPath} (${finalHtml.length} bytes)`);
 }
 
 main().catch((err) => {

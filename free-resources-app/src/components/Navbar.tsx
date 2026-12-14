@@ -124,7 +124,7 @@ export function Navbar() {
           </li>
           <li>
             <a
-              href="/free-fitness-resources/indian-weight-loss-diet-plan/"
+              href="/resources/"
               aria-current="page"
               style={{ color: 'var(--red-light)', fontWeight: 600 }}
             >

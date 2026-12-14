@@ -12,11 +12,15 @@ export type FoodPreferenceOption =
 export interface LeadCapturePayload {
   fullName: string;
   email: string;
-  fitnessGoal: FitnessGoalOption;
-  foodPreference: FoodPreferenceOption;
+  fitnessGoal: string;
+  foodPreference?: string;
   whatsapp?: string;
   marketingConsent: boolean;
   honeypot?: string;
+  resourceSlug?: string;
+  pdfUrl?: string;
+  foundVia?: string;
+  successMessage?: string;
 }
 
 export interface LeadSubmitResult {
@@ -47,10 +51,7 @@ export function validateLeadPayload(payload: LeadCapturePayload): string | null 
     return 'Please enter a valid email address.';
   }
   if (!payload.fitnessGoal) {
-    return 'Please select your primary fitness goal.';
-  }
-  if (!payload.foodPreference) {
-    return 'Please choose Vegetarian, Non-Vegetarian, or Both / Flexible.';
+    return 'Please select an option so we can tailor your confirmation.';
   }
   if (payload.whatsapp && payload.whatsapp.trim().length > 0) {
     const cleaned = payload.whatsapp.replace(/[\s()-]/g, '');
@@ -86,15 +87,19 @@ export async function submitLeadToGoogleSheet(
     };
   }
 
+  const targetResourceSlug = payload.resourceSlug || RESOURCE_SLUG;
+  const targetPdfUrl = payload.pdfUrl || RESOURCE_PDF_URL;
+  const targetFoundVia = payload.foundVia || 'Free 7-Day Indian Meal Planner PDF Gate';
+
   const formData = new FormData();
   formData.append('name', payload.fullName.trim());
   formData.append('email', payload.email.trim().toLowerCase());
   formData.append('phone', (payload.whatsapp || '').trim());
   formData.append('fitness_goal', payload.fitnessGoal);
-  formData.append('food_preference', payload.foodPreference);
-  formData.append('resource_downloaded', RESOURCE_SLUG);
+  formData.append('food_preference', payload.foodPreference || 'Not applicable');
+  formData.append('resource_downloaded', targetResourceSlug);
   formData.append('marketing_permission', payload.marketingConsent ? 'opted_in' : 'resource_only');
-  formData.append('found_via', 'Free 7-Day Indian Meal Planner PDF Gate');
+  formData.append('found_via', targetFoundVia);
 
   if (typeof window !== 'undefined') {
     formData.append('page_url', window.location.href);
@@ -123,8 +128,8 @@ export async function submitLeadToGoogleSheet(
     return {
       ok: true,
       code: 'SUCCESS',
-      message: 'Saved! Opening your 16-page 7-Day Indian Fat-Loss Meal Planner PDF now.',
-      pdfUrl: RESOURCE_PDF_URL,
+      message: payload.successMessage || 'Saved! Opening your PDF resource now.',
+      pdfUrl: targetPdfUrl,
     };
   } catch {
     return {

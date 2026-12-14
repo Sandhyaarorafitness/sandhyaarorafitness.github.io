@@ -36,11 +36,11 @@ export function Footer() {
         <div className="saf-footer-col">
           <h4>Resources</h4>
           <ul>
+            <li><a href="/resources/">All Free Fitness Resources</a></li>
+            <li><a href="/resources/free-strength-training-plan-indian-women/">4-Week Women Strength Plan (PDF)</a></li>
             <li><a href="/free-fitness-resources/indian-weight-loss-diet-plan/">7-Day Indian Diet Plan (PDF)</a></li>
             <li><a href="/bmi-calculator/">Indian BMI Calculator</a></li>
-            <li><a href="/blogs/articles/nutrition-for-fat-loss/">Nutrition for Fat Loss Article</a></li>
-            <li><a href="/blogs/articles/weight-loss-vs-fat-loss-guide/">Weight Loss vs Fat Loss Guide</a></li>
-            <li><a href="/pricing/">Monthly Coaching Plans</a></li>
+            <li><a href="/blogs/">Fitness &amp; Nutrition Blogs</a></li>
           </ul>
         </div>
 

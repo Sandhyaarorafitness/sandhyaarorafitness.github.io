@@ -5,7 +5,7 @@ declare global {
   }
 }
 
-const RESOURCE_ID = '7-day-indian-fat-loss-meal-planner';
+const DEFAULT_RESOURCE_ID = '7-day-indian-fat-loss-meal-planner';
 
 let hasTrackedFormStart = false;
 
@@ -16,48 +16,58 @@ function sendGtagEvent(eventName: string, params: Record<string, string>) {
   }
 }
 
-export function trackResourcePageView() {
+export function trackResourcePageView(resourceId = DEFAULT_RESOURCE_ID) {
   if (typeof window === 'undefined') return;
   sendGtagEvent('resource_page_view', {
-    resource_id: RESOURCE_ID,
+    resource_id: resourceId,
     page_path: window.location.pathname,
   });
 }
 
-export function trackDownloadFormStart(firstField = 'name') {
+export function trackDownloadFormStart(firstField = 'name', resourceId = DEFAULT_RESOURCE_ID) {
   if (hasTrackedFormStart) return;
   hasTrackedFormStart = true;
   sendGtagEvent('resource_download_form_start', {
-    resource_id: RESOURCE_ID,
+    resource_id: resourceId,
     first_field: firstField,
   });
 }
 
-export function trackDownloadFormSubmit(fitnessGoal: string, foodPreference: string) {
+export function trackDownloadFormSubmit(
+  fitnessGoal: string,
+  secondaryTag: string,
+  resourceId = DEFAULT_RESOURCE_ID
+) {
   sendGtagEvent('resource_download_form_submit', {
-    resource_id: RESOURCE_ID,
+    resource_id: resourceId,
     fitness_goal: fitnessGoal,
-    food_preference: foodPreference,
+    preference_or_track: secondaryTag,
   });
 }
 
-export function trackDownloadSuccess(fitnessGoal: string, foodPreference: string) {
+export function trackDownloadSuccess(
+  fitnessGoal: string,
+  secondaryTag: string,
+  resourceId = DEFAULT_RESOURCE_ID,
+  contentName = 'Free 7-Day Indian Fat-Loss Meal Planner',
+  contentCategory = 'Nutrition Resource'
+) {
   sendGtagEvent('resource_download_success', {
-    resource_id: RESOURCE_ID,
+    resource_id: resourceId,
     fitness_goal: fitnessGoal,
-    food_preference: foodPreference,
+    preference_or_track: secondaryTag,
   });
   if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
     window.fbq('track', 'Lead', {
-      content_name: 'Free 7-Day Indian Fat-Loss Meal Planner',
-      content_category: 'Nutrition Resource',
+      content_name: contentName,
+      content_category: contentCategory,
     });
   }
 }
 
-export function trackConsultationClick(placement: string) {
+export function trackConsultationClick(placement: string, resourceId = DEFAULT_RESOURCE_ID) {
   sendGtagEvent('resource_consultation_click', {
-    resource_id: RESOURCE_ID,
+    resource_id: resourceId,
     placement,
   });
 }
