@@ -70,8 +70,8 @@ export function ResourcesHubApp() {
                     <img
                       src="/assets/images/resources/strength-plan-page-1.webp"
                       alt="Cover preview of Free 4-Week Strength Training Starter Plan for Indian Women PDF"
-                      width={900}
-                      height={1273}
+                      width={450}
+                      height={636}
                     />
                   </div>
                   <div className="res-hub-body">

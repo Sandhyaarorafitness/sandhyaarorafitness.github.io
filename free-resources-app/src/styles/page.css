@@ -1496,3 +1496,66 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+.res-locked-tile {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 61, 43, 0.28);
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+.res-locked-tile-visual {
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 80% 20%, rgba(169, 184, 160, 0.25), transparent 55%),
+              linear-gradient(145deg, #0E0E1A 0%, #1F3D2B 100%);
+  color: var(--white);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.res-locked-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.res-locked-tile-caption {
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark2);
+}
+
+.res-gated-card {
+  background: var(--white);
+  border: 1px dashed rgba(31, 61, 43, 0.35);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.res-gated-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--sage-soft);
+  color: var(--sage);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  justify-self: start;
+}

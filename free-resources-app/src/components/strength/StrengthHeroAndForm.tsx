@@ -3,17 +3,19 @@ import {
   AlertCircle,
   ArrowDown,
   BookOpenCheck,
+  CalendarCheck2,
   CheckCircle2,
   Download,
+  Dumbbell,
   ExternalLink,
   Lock,
   MessageCircle,
+  ShieldCheck,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { SplitText } from '../reactbits/SplitText';
 import { ScrollReveal } from '../reactbits/ScrollReveal';
 import {
-  PDF_SPREAD_PAGES,
   STRENGTH_PDF_URL,
   STRENGTH_RESOURCE_SLUG,
 } from '../../data/strengthPlanData';
@@ -33,7 +35,6 @@ const GOAL_OPTIONS = [
 ] as const;
 
 export function StrengthHeroAndForm() {
-  const [activePreviewPage, setActivePreviewPage] = useState<number>(1);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
@@ -44,9 +45,6 @@ export function StrengthHeroAndForm() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [unlockedPdfUrl, setUnlockedPdfUrl] = useState<string | null>(null);
-
-  const selectedSpread =
-    PDF_SPREAD_PAGES.find((p) => p.page === activePreviewPage) ?? PDF_SPREAD_PAGES[0];
 
   const handleFieldFocus = (fieldName: string) => {
     trackDownloadFormStart(fieldName, STRENGTH_RESOURCE_SLUG);
@@ -219,8 +217,8 @@ export function StrengthHeroAndForm() {
                   src="/assets/images/resources/strength-plan-page-1.webp"
                   alt="Cover page of Free 4-Week Strength Training Starter Plan PDF designed by Coach Sandhya Arora, Online Personal Trainer for Women"
                   className="res-book-cover"
-                  width={900}
-                  height={1273}
+                  width={450}
+                  height={636}
                 />
                 <div>
                   <p style={{ margin: '0 0 8px', fontSize: 14.5, fontWeight: 600, color: '#FFFFFF' }}>
@@ -263,43 +261,81 @@ export function StrengthHeroAndForm() {
         <div className="res-container">
           <ScrollReveal>
             <div className="res-funnel-grid">
-              {/* Left: Real 4-Page PDF Previewer */}
-              <div className="res-spread-preview">
-                <p className="res-eyebrow" style={{ marginBottom: 6 }}>
-                  Preview All 4 Fixed-Layout A4 Pages
-                </p>
-                <div
-                  className="res-tab-row"
-                  style={{ justifyContent: 'center', marginBottom: 14 }}
-                  role="tablist"
-                  aria-label="Preview pages 1 to 4 of the PDF"
+              {/* Left: Gated Inside Overview (No full inside pages exposed before submit) */}
+              <div className="res-preview-card">
+                <p className="res-eyebrow">What Is Inside This 4-Page PDF</p>
+                <h2
+                  className="res-h2"
+                  style={{ fontSize: 'clamp(24px, 3vw, 33px)' }}
                 >
-                  {PDF_SPREAD_PAGES.map((p) => (
-                    <button
-                      key={p.page}
-                      type="button"
-                      role="tab"
-                      aria-selected={activePreviewPage === p.page}
-                      className={`res-day-pill ${activePreviewPage === p.page ? 'active' : ''}`}
-                      onClick={() => setActivePreviewPage(p.page)}
-                    >
-                      Page {p.page}
-                    </button>
-                  ))}
-                </div>
-
-                <img
-                  src={selectedSpread.src}
-                  alt={selectedSpread.alt}
-                  className="res-spread-img"
-                  width={900}
-                  height={1273}
-                  loading="lazy"
-                />
-                <p style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--dark)', margin: '0 0 4px' }}>
-                  {selectedSpread.label}
+                  Workouts A, B &amp; C, Weeks 1–4 Progressions &amp; Printable Tracker
+                </h2>
+                <p style={{ color: 'var(--muted)', fontSize: 15.5, margin: '0 0 18px' }}>
+                  Instead of overwhelming gym charts, this fixed-layout printable PDF organizes your
+                  entire beginner month into four clear reference sheets—reserved exclusively for
+                  subscribers who request the download.
                 </p>
-                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>{selectedSpread.caption}</p>
+
+                <ul className="res-inside-list">
+                  <li className="res-inside-item">
+                    <ShieldCheck size={20} aria-hidden="true" />
+                    <div>
+                      <strong>Page 1: Safety Screening, Home Setup &amp; Warm-Up</strong>
+                      <span>
+                        Pre-start physician checklist, stop signs, effort scale (2–3 reps in reserve),
+                        plus the 5–8 min mobility warm-up &amp; cool-down flow.
+                      </span>
+                    </div>
+                  </li>
+                  <li className="res-inside-item">
+                    <Dumbbell size={20} aria-hidden="true" />
+                    <div>
+                      <strong>Pages 2–3: Complete Workouts A, B &amp; C + Weeks 1–4 Upgrades</strong>
+                      <span>
+                        All 18 balanced home exercises covering squats, hinges, lunges, pushes, rows,
+                        and core stability with sets, reps, cues, and zero-equipment options.
+                      </span>
+                    </div>
+                  </li>
+                  <li className="res-inside-item">
+                    <CalendarCheck2 size={20} aria-hidden="true" />
+                    <div>
+                      <strong>Page 4: Printable Non-Scale Habit Tracker &amp; Recovery Guide</strong>
+                      <span>
+                        Checkboxes for all 12 workouts across Weeks 1–4 alongside energy, sleep,
+                        strength-feel tracking, and verified WHO / ICMR-NIN / ACSM references.
+                      </span>
+                    </div>
+                  </li>
+                </ul>
+
+                <div className="res-photo-strip">
+                  <figure className="res-photo-tile" style={{ margin: 0 }}>
+                    <img
+                      src="/assets/images/resources/strength-plan-og.jpg"
+                      alt="Coach Sandhya Arora demonstrating structured beginner home strength posture"
+                      width={1200}
+                      height={630}
+                      loading="lazy"
+                    />
+                    <figcaption>Minimal Home Gear · 30–40 Min</figcaption>
+                  </figure>
+
+                  <div className="res-locked-tile" aria-label="Pages 2 to 4 locked inside downloadable PDF">
+                    <div className="res-locked-tile-visual">
+                      <span className="res-locked-icon-circle" aria-hidden="true">
+                        <Lock size={18} />
+                      </span>
+                      <strong style={{ fontSize: 13.5, lineHeight: 1.3 }}>
+                        Pages 2–4 Locked in PDF
+                      </strong>
+                      <span style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.82)', lineHeight: 1.4 }}>
+                        Workouts A–C, Weeks 1–4 Matrix &amp; Printable Tracker unlock after submit
+                      </span>
+                    </div>
+                    <div className="res-locked-tile-caption">Instant PDF Unlock on Form Submit</div>
+                  </div>
+                </div>
               </div>
 
               {/* Right: Google Sheets Lead Gate Form */}

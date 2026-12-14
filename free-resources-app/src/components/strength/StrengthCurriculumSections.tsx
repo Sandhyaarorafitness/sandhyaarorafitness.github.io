@@ -1,19 +1,18 @@
 import { useState } from 'react';
-import { Calendar, Dumbbell, HeartHandshake, ShieldAlert } from 'lucide-react';
+import { Calendar, CheckCircle2, Dumbbell, HeartHandshake, Lock, ShieldAlert } from 'lucide-react';
 import { ScrollReveal } from '../reactbits/ScrollReveal';
 import {
   EQUIPMENT_SWAPS,
-  PROGRESSION_TABLE,
+  LOCKED_WORKOUT_PREVIEWS,
+  PROGRESSION_PILLARS,
   WARMUP_MOVES,
-  WORKOUT_SESSIONS,
+  WORKOUT_A_SAMPLE_ROWS,
 } from '../../data/strengthPlanData';
 
 export function StrengthCurriculumSections() {
-  const [selectedWorkout, setSelectedWorkout] = useState<'A' | 'B' | 'C'>('A');
-  const [phaseView, setPhaseView] = useState<'foundation' | 'upgrade'>('foundation');
+  const [selectedTab, setSelectedTab] = useState<'A' | 'B' | 'C' | 'upgrade'>('A');
 
-  const activeSession =
-    WORKOUT_SESSIONS.find((s) => s.id === selectedWorkout) ?? WORKOUT_SESSIONS[0];
+  const lockedSession = LOCKED_WORKOUT_PREVIEWS.find((s) => s.id === selectedTab);
 
   return (
     <>
@@ -226,79 +225,154 @@ export function StrengthCurriculumSections() {
                   marginBottom: 18,
                 }}
               >
-                <div className="res-day-pills" style={{ marginBottom: 0 }} role="tablist" aria-label="Select workout day A, B, or C">
-                  {WORKOUT_SESSIONS.map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selectedWorkout === s.id}
-                      className={`res-day-pill ${selectedWorkout === s.id ? 'active' : ''}`}
-                      onClick={() => setSelectedWorkout(s.id)}
-                    >
-                      Workout {s.id}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="res-tab-row" style={{ marginBottom: 0 }} role="tablist" aria-label="Select training phase weeks 1-2 or weeks 3-4">
+                <div className="res-day-pills" style={{ marginBottom: 0 }} role="tablist" aria-label="Sample workout A and locked sessions inside PDF">
                   <button
                     type="button"
                     role="tab"
-                    aria-selected={phaseView === 'foundation'}
-                    className={`res-tab-btn res-tab-btn--veg ${phaseView === 'foundation' ? 'active' : ''}`}
-                    onClick={() => setPhaseView('foundation')}
+                    aria-selected={selectedTab === 'A'}
+                    className={`res-day-pill ${selectedTab === 'A' ? 'active' : ''}`}
+                    onClick={() => setSelectedTab('A')}
                   >
-                    Weeks 1–2 (Learn Form)
+                    Workout A (Free Sample)
                   </button>
                   <button
                     type="button"
                     role="tab"
-                    aria-selected={phaseView === 'upgrade'}
-                    className={`res-tab-btn res-tab-btn--nonveg ${phaseView === 'upgrade' ? 'active' : ''}`}
-                    onClick={() => setPhaseView('upgrade')}
+                    aria-selected={selectedTab === 'B'}
+                    className={`res-day-pill ${selectedTab === 'B' ? 'active' : ''}`}
+                    onClick={() => setSelectedTab('B')}
                   >
-                    Weeks 3–4 (Progress)
+                    Workout B (In PDF)
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedTab === 'C'}
+                    className={`res-day-pill ${selectedTab === 'C' ? 'active' : ''}`}
+                    onClick={() => setSelectedTab('C')}
+                  >
+                    Workout C (In PDF)
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedTab === 'upgrade'}
+                    className={`res-day-pill ${selectedTab === 'upgrade' ? 'active' : ''}`}
+                    onClick={() => setSelectedTab('upgrade')}
+                  >
+                    Weeks 3–4 Upgrades (In PDF)
                   </button>
                 </div>
               </div>
 
-              <h3 className="res-h3" style={{ marginBottom: 6 }}>
-                {activeSession.title}
-              </h3>
-              <p style={{ fontSize: 14.5, color: 'var(--muted)', margin: '0 0 18px' }}>
-                <strong>Setup:</strong> {activeSession.equipmentNote}. {activeSession.summary}
-              </p>
+              {selectedTab === 'A' ? (
+                <>
+                  <h3 className="res-h3" style={{ marginBottom: 6 }}>
+                    Sample Session: Workout A — Weeks 1–2 Foundation
+                  </h3>
+                  <p style={{ fontSize: 14.5, color: 'var(--muted)', margin: '0 0 18px' }}>
+                    <strong>Setup:</strong> Mat / blanket, sturdy dining chair, wall, optional 1 L bottle or towel/band.
+                    Preview Day 1 below; Workouts B, C, and all Weeks 3–4 upgrades unlock inside the PDF.
+                  </p>
 
-              <div className="res-table-wrap">
-                <table className="res-table">
-                  <thead>
-                    <tr>
-                      <th>Pattern</th>
-                      <th>{phaseView === 'foundation' ? 'Weeks 1–2 Exercise' : 'Weeks 3–4 Upgrade'}</th>
-                      <th>{phaseView === 'foundation' ? 'Sets × Reps' : 'Target & Tempo'}</th>
-                      <th>Form Cue</th>
-                      <th>Easier / Harder Variants</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {activeSession.exercises.map((ex) => (
-                      <tr key={ex.exercise}>
-                        <td><strong>{ex.pattern}</strong></td>
-                        <td>
-                          <strong>{phaseView === 'foundation' ? ex.exercise : ex.wks34Upgrade}</strong>
-                        </td>
-                        <td>{phaseView === 'foundation' ? ex.wks12 : ex.wks34Target}</td>
-                        <td>{ex.formCue}</td>
-                        <td>
-                          <div><strong>Easier:</strong> {ex.easier}</div>
-                          <div><strong>Harder:</strong> {ex.harder}</div>
-                        </td>
-                      </tr>
+                  <div className="res-table-wrap">
+                    <table className="res-table">
+                      <thead>
+                        <tr>
+                          <th>Pattern</th>
+                          <th>Weeks 1–2 Sample Exercise</th>
+                          <th>Sets × Reps</th>
+                          <th>Form Cue</th>
+                          <th>Easier / Harder Variants</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {WORKOUT_A_SAMPLE_ROWS.map((ex) => (
+                          <tr key={ex.exercise}>
+                            <td><strong>{ex.pattern}</strong></td>
+                            <td><strong>{ex.exercise}</strong></td>
+                            <td>{ex.wks12}</td>
+                            <td>{ex.formCue}</td>
+                            <td>
+                              <div><strong>Easier:</strong> {ex.easier}</div>
+                              <div><strong>Harder:</strong> {ex.harder}</div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              ) : lockedSession ? (
+                <div className="res-gated-card">
+                  <span className="res-gated-badge">
+                    <Lock size={14} aria-hidden="true" />
+                    Included in Printable 4-Page PDF
+                  </span>
+                  <h3 className="res-h3" style={{ margin: 0 }}>
+                    {lockedSession.title}
+                  </h3>
+                  <p style={{ fontSize: 15, color: 'var(--text)', margin: 0 }}>
+                    <strong>Setup:</strong> {lockedSession.equipmentNote}. {lockedSession.summary}
+                  </p>
+                  <ul
+                    style={{
+                      margin: 0,
+                      paddingLeft: 18,
+                      display: 'grid',
+                      gap: 7,
+                      fontSize: 14.5,
+                      color: 'var(--muted)',
+                    }}
+                  >
+                    {lockedSession.patternsCovered.map((item) => (
+                      <li key={item}>{item}</li>
                     ))}
-                  </tbody>
-                </table>
-              </div>
+                  </ul>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14, marginTop: 4 }}>
+                    <a href="#download-strength-plan" className="btn-primary">
+                      Unlock Full {`Workout ${lockedSession.id}`} &amp; Printable PDF
+                    </a>
+                    <span style={{ fontSize: 13.5, color: 'var(--sage)', fontWeight: 600 }}>
+                      {lockedSession.pdfPages}
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="res-gated-card">
+                  <span className="res-gated-badge">
+                    <Lock size={14} aria-hidden="true" />
+                    Page 3 of Printable 4-Page PDF
+                  </span>
+                  <h3 className="res-h3" style={{ margin: 0 }}>
+                    Weeks 3–4 Upgrades Across All Three Workouts (Plus Progression Matrix)
+                  </h3>
+                  <p style={{ fontSize: 15, color: 'var(--text)', margin: 0 }}>
+                    Once Workouts A, B, and C feel steady in Weeks 1–2, Page 3 of the PDF maps out
+                    clean movement upgrades using lower leverage, 3-second controlled lowering tempo,
+                    and household resistance—without guessing set counts or rest breaks.
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, fontWeight: 600, color: 'var(--dark2)' }}>
+                      <CheckCircle2 size={16} color="#1E4D3B" aria-hidden="true" />
+                      All 18 Upgraded Movements (Workouts A, B &amp; C)
+                    </span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, fontWeight: 600, color: 'var(--dark2)' }}>
+                      <CheckCircle2 size={16} color="#1E4D3B" aria-hidden="true" />
+                      Exact Tempo, Rest Windows &amp; Effort Scale
+                    </span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, fontWeight: 600, color: 'var(--dark2)' }}>
+                      <CheckCircle2 size={16} color="#1E4D3B" aria-hidden="true" />
+                      Page 4 Printable Monthly Checkboxes
+                    </span>
+                  </div>
+                  <div>
+                    <a href="#download-strength-plan" className="btn-primary">
+                      Unlock Complete Weeks 3–4 Plan Free
+                    </a>
+                  </div>
+                </div>
+              )}
 
               <div
                 style={{
@@ -337,29 +411,16 @@ export function StrengthCurriculumSections() {
               lowering leverage from wall to chair to mat, or slowing down lowering tempo to three seconds.
             </p>
 
-            <div className="res-table-wrap" style={{ marginBottom: 28 }}>
-              <table className="res-table">
-                <thead>
-                  <tr>
-                    <th>Week</th>
-                    <th>Primary Focus</th>
-                    <th>Volume &amp; Rest</th>
-                    <th>Effort Target (1–10 / RIR)</th>
-                    <th>How to Progress Safely</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {PROGRESSION_TABLE.map((row) => (
-                    <tr key={row.week}>
-                      <td><strong>{row.week}</strong></td>
-                      <td>{row.focus}</td>
-                      <td>{row.volumeAndRest}</td>
-                      <td>{row.effortRir}</td>
-                      <td>{row.howToProgress}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="res-cards-3" style={{ marginBottom: 28 }}>
+              {PROGRESSION_PILLARS.map((item) => (
+                <article key={item.phase} className="res-card">
+                  <p className="res-eyebrow" style={{ marginBottom: 8 }}>
+                    {item.phase}
+                  </p>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
             </div>
 
             <h3>Rest Days, Sleep, Soreness &amp; What To Do When You Miss a Session</h3>
