@@ -8,8 +8,14 @@
   </url>
   <url>
     <loc>https://sandhyaarorafitness.com/blogs/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sandhyaarorafitness.com/blogs/articles/strength-training-after-40-indian-women/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
