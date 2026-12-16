@@ -19,12 +19,154 @@
     { id: 'all', label: 'All' },
     { id: 'trainer', label: 'Know Your Trainer' },
     { id: 'online', label: 'Online Training' },
+    { id: 'workouts', label: 'Workouts & Fitness Tips' },
+    { id: 'lifestyle', label: 'Lifestyle & Wellness' },
     { id: 'results', label: 'Testimonials' },
     { id: 'podcasts', label: 'Interviews & Podcasts' },
     { id: 'nutrition', label: 'Nutrition' }
   ];
   const REELS_DATA = [
     // ── LATEST REELS (Surfaced first) ─────────────────────────────────
+    {
+      type: 'instagram',
+      id: 'Dg1k04KFBbD',
+      url: 'https://www.instagram.com/reel/Dg1k04KFBbD/',
+      categories: ['podcasts', 'lifestyle'],
+      pills: ['Podcast', 'Family']
+    },
+    {
+      type: 'instagram',
+      id: 'Dgzh5jSzkJN',
+      url: 'https://www.instagram.com/reel/Dgzh5jSzkJN/',
+      categories: ['nutrition'],
+      pills: ['Nutrition', 'Myth Bust']
+    },
+    {
+      type: 'instagram',
+      id: 'DgzACxzAEqR',
+      url: 'https://www.instagram.com/reel/DgzACxzAEqR/',
+      categories: ['podcasts', 'workouts'],
+      pills: ['Podcast', 'Consistency']
+    },
+    {
+      type: 'instagram',
+      id: 'Dgw2t8_Aiuv',
+      url: 'https://www.instagram.com/reel/Dgw2t8_Aiuv/',
+      categories: ['podcasts', 'nutrition'],
+      pills: ['Nutrition', 'Hydration']
+    },
+    {
+      type: 'instagram',
+      id: 'DgwbOCxE0Mt',
+      url: 'https://www.instagram.com/reel/DgwbOCxE0Mt/',
+      categories: ['podcasts', 'lifestyle'],
+      pills: ['Lifestyle', 'Morning']
+    },
+    {
+      type: 'instagram',
+      id: 'DguR2o5gUaP',
+      url: 'https://www.instagram.com/reel/DguR2o5gUaP/',
+      categories: ['podcasts', 'nutrition'],
+      pills: ['Nutrition', 'Gut Health']
+    },
+    {
+      type: 'instagram',
+      id: 'Dgt2cNSHP5e',
+      url: 'https://www.instagram.com/reel/Dgt2cNSHP5e/',
+      categories: ['podcasts', 'lifestyle'],
+      pills: ['Lifestyle', 'Wellness']
+    },
+    {
+      type: 'instagram',
+      id: 'DgtjtDVhqv8',
+      url: 'https://www.instagram.com/reel/DgtjtDVhqv8/',
+      categories: ['online', 'workouts'],
+      pills: ['Workouts', 'Online']
+    },
+    {
+      type: 'instagram',
+      id: 'DgsPeH5iW-1',
+      url: 'https://www.instagram.com/reel/DgsPeH5iW-1/',
+      categories: ['podcasts', 'nutrition', 'lifestyle'],
+      pills: ['Nutrition', 'Diet Tips']
+    },
+    {
+      type: 'instagram',
+      id: 'DgrRmKljNUF',
+      url: 'https://www.instagram.com/reel/DgrRmKljNUF/',
+      categories: ['podcasts', 'lifestyle', 'nutrition'],
+      pills: ['Lifestyle', 'Mindset']
+    },
+    {
+      type: 'instagram',
+      id: 'DgpqmVugZB7',
+      url: 'https://www.instagram.com/reel/DgpqmVugZB7/',
+      categories: ['podcasts', 'workouts', 'lifestyle'],
+      pills: ['Workouts', 'Desk']
+    },
+    {
+      type: 'instagram',
+      id: 'Dgos2cwFpAe',
+      url: 'https://www.instagram.com/reel/Dgos2cwFpAe/',
+      categories: ['podcasts', 'workouts', 'online'],
+      pills: ['Workouts', 'Home']
+    },
+    {
+      type: 'instagram',
+      id: 'DgnF1nxnD2J',
+      url: 'https://www.instagram.com/reel/DgnF1nxnD2J/',
+      categories: ['podcasts', 'nutrition'],
+      pills: ['Nutrition', 'Lunch Box']
+    },
+    {
+      type: 'instagram',
+      id: 'DgmIC3bAjrM',
+      url: 'https://www.instagram.com/reel/DgmIC3bAjrM/',
+      categories: ['podcasts', 'nutrition'],
+      pills: ['Nutrition', 'Students']
+    },
+    {
+      type: 'instagram',
+      id: 'DgkhG_xGU1i',
+      url: 'https://www.instagram.com/reel/DgkhG_xGU1i/',
+      categories: ['podcasts', 'lifestyle'],
+      pills: ['Lifestyle', '9-to-5']
+    },
+    {
+      type: 'instagram',
+      id: 'DgjjRVpjAKN',
+      url: 'https://www.instagram.com/reel/DgjjRVpjAKN/',
+      categories: ['podcasts', 'lifestyle'],
+      pills: ['Lifestyle', 'Sleep']
+    },
+    {
+      type: 'instagram',
+      id: 'DgiEvwRiDBp',
+      url: 'https://www.instagram.com/reel/DgiEvwRiDBp/',
+      categories: ['podcasts', 'online', 'lifestyle'],
+      pills: ['Online', '9-to-5']
+    },
+    {
+      type: 'instagram',
+      id: 'Dgd516PB99s',
+      url: 'https://www.instagram.com/reel/Dgd516PB99s/',
+      categories: ['trainer', 'workouts'],
+      pills: ['Trainer', 'Workouts']
+    },
+    {
+      type: 'instagram',
+      id: 'Dgcg-yazbO5',
+      url: 'https://www.instagram.com/reel/Dgcg-yazbO5/',
+      categories: ['workouts', 'online'],
+      pills: ['Workouts', 'Fat Loss']
+    },
+    {
+      type: 'instagram',
+      id: 'DgcfsOWTjYH',
+      url: 'https://www.instagram.com/reel/DgcfsOWTjYH/',
+      categories: ['trainer', 'lifestyle'],
+      pills: ['Wellness', 'Awareness']
+    },
     {
       type: 'video',
       id: 'client-testimonial-1',
@@ -286,7 +428,7 @@
       type: 'instagram',
       id: 'Dd1N35_z1_Z',
       url: 'https://www.instagram.com/reel/Dd1N35_z1_Z/',
-      categories: ['trainer'],
+      categories: ['trainer', 'workouts'],
       pills: ['Trainer', 'Latest']
     },
     {
@@ -300,7 +442,7 @@
       type: 'instagram',
       id: 'DaZ5UvNzgNl',
       url: 'https://www.instagram.com/reel/DaZ5UvNzgNl/',
-      categories: ['strength', 'offline'],
+      categories: ['strength', 'offline', 'workouts'],
       pills: ['Strength', 'Training']
     },
     {
@@ -455,7 +597,7 @@
       type: 'instagram',
       id: 'DdOQiS8TrqW',
       url: 'https://www.instagram.com/p/DdOQiS8TrqW/',
-      categories: ['offline'],
+      categories: ['offline', 'workouts'],
       pills: ['Client', 'Form']
     },
     {
@@ -476,7 +618,7 @@
       type: 'instagram',
       id: 'DdHXj8aNqHM',
       url: 'https://www.instagram.com/p/DdHXj8aNqHM/',
-      categories: ['nutrition'],
+      categories: ['nutrition', 'workouts'],
       pills: ['Education', 'Workout']
     },
 
