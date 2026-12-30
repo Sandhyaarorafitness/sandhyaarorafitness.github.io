@@ -19,6 +19,7 @@
     { id: 'all', label: 'All' },
     { id: 'trainer', label: 'Know Your Trainer' },
     { id: 'online', label: 'Online Training' },
+    { id: 'strength', label: 'Strength Training' },
     { id: 'workouts', label: 'Workouts & Fitness Tips' },
     { id: 'lifestyle', label: 'Lifestyle & Wellness' },
     { id: 'results', label: 'Testimonials' },
@@ -27,6 +28,62 @@
   ];
   const REELS_DATA = [
     // ── LATEST REELS (Surfaced first) ─────────────────────────────────
+    {
+      type: 'instagram',
+      id: 'DhiO2qiOZwO',
+      url: 'https://www.instagram.com/sandhya.arora.fitness/reel/DhiO2qiOZwO/',
+      categories: ['trainer'],
+      pills: ['Trainer', 'Certified']
+    },
+    {
+      type: 'instagram',
+      id: 'Dhhz-xDCntG',
+      url: 'https://www.instagram.com/sandhya.arora.fitness/reel/Dhhz-xDCntG/',
+      categories: ['podcasts', 'nutrition'],
+      pills: ['Podcast', 'Protein']
+    },
+    {
+      type: 'instagram',
+      id: 'DhcaSWeTaf6',
+      url: 'https://www.instagram.com/sandhya.arora.fitness/reel/DhcaSWeTaf6/',
+      categories: ['online', 'workouts', 'strength'],
+      pills: ['Strength', 'Online']
+    },
+    {
+      type: 'instagram',
+      id: 'DhXv5Eyz6m1',
+      url: 'https://www.instagram.com/sandhya.arora.fitness/reel/DhXv5Eyz6m1/',
+      categories: ['online', 'workouts', 'strength'],
+      pills: ['Strength', 'Weight Loss']
+    },
+    {
+      type: 'instagram',
+      id: 'DhUe3SOzh8W',
+      url: 'https://www.instagram.com/sandhya.arora.fitness/reel/DhUe3SOzh8W/',
+      categories: ['trainer', 'online'],
+      pills: ['Trainer', 'Online']
+    },
+    {
+      type: 'instagram',
+      id: 'DhUd5sSzA4M',
+      url: 'https://www.instagram.com/sandhya.arora.fitness/reel/DhUd5sSzA4M/',
+      categories: ['workouts', 'strength', 'online'],
+      pills: ['Strength', 'Senior Fit']
+    },
+    {
+      type: 'instagram',
+      id: 'DhT_fbtzbsU',
+      url: 'https://www.instagram.com/sandhya.arora.fitness/reel/DhT_fbtzbsU/',
+      categories: ['workouts', 'strength', 'online'],
+      pills: ['Strength', 'Workouts']
+    },
+    {
+      type: 'instagram',
+      id: 'DhTMxuRTQGv',
+      url: 'https://www.instagram.com/sandhya.arora.fitness/reel/DhTMxuRTQGv/',
+      categories: ['trainer', 'workouts', 'strength'],
+      pills: ['Strength', 'Trainer']
+    },
     {
       type: 'instagram',
       id: 'Dg1k04KFBbD',
@@ -80,7 +137,7 @@
       type: 'instagram',
       id: 'DgtjtDVhqv8',
       url: 'https://www.instagram.com/reel/DgtjtDVhqv8/',
-      categories: ['online', 'workouts'],
+      categories: ['online', 'workouts', 'strength'],
       pills: ['Workouts', 'Online']
     },
     {
